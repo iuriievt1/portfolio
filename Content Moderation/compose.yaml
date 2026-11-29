@@ -1,0 +1,4 @@
+name: content-moderation
+
+include:
+  - infra/compose.yaml

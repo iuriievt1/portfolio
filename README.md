@@ -10,6 +10,12 @@ An app for hospital nurses. They photograph wounds and scan paper documents on a
 
 Mobile app in React Native and Expo, server in NestJS with a separate API and background worker, admin in React and Vite, PostgreSQL, FHIR through Medplum. Nx monorepo.
 
+## Content Moderation
+
+A service that screens uploaded and generated images and videos before they are published. Every frame is scored by self-hosted models, anything uncertain goes to a human review queue, and when the moderation provider is down, media is held instead of published.
+
+Python, FastAPI, PostgreSQL, Redis, PyTorch, React and TypeScript, Docker Compose.
+
 ## Wildberys
 
 A marketplace for Czechia and the EU, still in progress. It has a web store for buyers, a mobile app, a portal for sellers with registration and moderation, and an admin panel for the team.

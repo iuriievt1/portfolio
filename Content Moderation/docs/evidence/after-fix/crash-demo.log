@@ -1,0 +1,21 @@
+Restarting the worker with FAULT_INJECTION=crash_after_provider_response
+Submitted media bae28017-949b-4939-b052-3fe9786295a6
+Final status: published
+Provider stats: {"calls":{"bae28017-949b-4939-b052-3fe9786295a6":1},"requests":{"bae28017-949b-4939-b052-3fe9786295a6":2}}
+Billed frames: 1
+Worker restarts: 1
+
+Worker log for this media item:
+{"concurrency": 8, "event": "worker.started", "level": "info", "timestamp": "2026-11-28T16:17:42.183515Z"}
+{"event": "job.claimed", "job_id": "5755f93f-50e9-412d-ad73-8f2204f470e1", "workspace_id": "ws_verified", "media_id": "bae28017-949b-4939-b052-3fe9786295a6", "attempt": 1, "level": "info", "timestamp": "2026-11-28T16:17:42.227088Z"}
+{"frame_kind": "signals", "frames_total": 1, "frames_cleared": 0, "frames_to_score": 1, "local_findings": [], "event": "triage.planned", "job_id": "5755f93f-50e9-412d-ad73-8f2204f470e1", "workspace_id": "ws_verified", "media_id": "bae28017-949b-4939-b052-3fe9786295a6", "attempt": 1, "level": "info", "timestamp": "2026-11-28T16:17:42.235504Z"}
+{"provider": "mock", "provider_call_id": "09d036a7-55ea-4c89-b633-49fb1536d44d", "frames_sent": 1, "idempotency_key": "bae28017-949b-4939-b052-3fe9786295a6:mock", "event": "provider.request", "job_id": "5755f93f-50e9-412d-ad73-8f2204f470e1", "workspace_id": "ws_verified", "media_id": "bae28017-949b-4939-b052-3fe9786295a6", "attempt": 1, "level": "info", "timestamp": "2026-11-28T16:17:42.246994Z"}
+{"point": "crash_after_provider_response", "event": "fault.injected_crash", "job_id": "5755f93f-50e9-412d-ad73-8f2204f470e1", "workspace_id": "ws_verified", "media_id": "bae28017-949b-4939-b052-3fe9786295a6", "attempt": 1, "level": "critical", "timestamp": "2026-11-28T16:17:42.270053Z"}
+{"concurrency": 8, "event": "worker.started", "level": "info", "timestamp": "2026-11-28T16:17:43.207398Z"}
+{"job_id": "5755f93f-50e9-412d-ad73-8f2204f470e1", "media_id": "bae28017-949b-4939-b052-3fe9786295a6", "workspace_id": "ws_verified", "attempts": 1, "event": "job.lease_expired_requeued", "level": "warning", "timestamp": "2026-11-28T16:18:12.271196Z"}
+{"event": "job.claimed", "attempt": 2, "workspace_id": "ws_verified", "job_id": "5755f93f-50e9-412d-ad73-8f2204f470e1", "media_id": "bae28017-949b-4939-b052-3fe9786295a6", "level": "info", "timestamp": "2026-11-28T16:18:12.282437Z"}
+{"frame_kind": "signals", "frames_total": 1, "frames_cleared": 0, "frames_to_score": 1, "local_findings": [], "event": "triage.planned", "attempt": 2, "workspace_id": "ws_verified", "job_id": "5755f93f-50e9-412d-ad73-8f2204f470e1", "media_id": "bae28017-949b-4939-b052-3fe9786295a6", "level": "info", "timestamp": "2026-11-28T16:18:12.296161Z"}
+{"provider_call_id": "09d036a7-55ea-4c89-b633-49fb1536d44d", "previous_owner": "fe9cc0ea-8271-47b4-8e22-cce8b6ca1d3b", "event": "provider.call_taken_over", "attempt": 2, "workspace_id": "ws_verified", "job_id": "5755f93f-50e9-412d-ad73-8f2204f470e1", "media_id": "bae28017-949b-4939-b052-3fe9786295a6", "level": "warning", "timestamp": "2026-11-28T16:18:12.320265Z"}
+{"provider": "mock", "provider_call_id": "09d036a7-55ea-4c89-b633-49fb1536d44d", "frames_sent": 1, "idempotency_key": "bae28017-949b-4939-b052-3fe9786295a6:mock", "event": "provider.request", "attempt": 2, "workspace_id": "ws_verified", "job_id": "5755f93f-50e9-412d-ad73-8f2204f470e1", "media_id": "bae28017-949b-4939-b052-3fe9786295a6", "level": "info", "timestamp": "2026-11-28T16:18:12.321551Z"}
+{"provider": "mock", "provider_call_id": "09d036a7-55ea-4c89-b633-49fb1536d44d", "frames_scored": 1, "latency_seconds": 0.046, "event": "provider.scored", "attempt": 2, "workspace_id": "ws_verified", "job_id": "5755f93f-50e9-412d-ad73-8f2204f470e1", "media_id": "bae28017-949b-4939-b052-3fe9786295a6", "level": "info", "timestamp": "2026-11-28T16:18:12.367814Z"}
+{"status": "published", "hold_kind": null, "reasons": [], "frames_total": 1, "frames_covered": 1, "event": "media.screened", "attempt": 2, "workspace_id": "ws_verified", "job_id": "5755f93f-50e9-412d-ad73-8f2204f470e1", "media_id": "bae28017-949b-4939-b052-3fe9786295a6", "level": "info", "timestamp": "2026-11-28T16:18:12.380336Z"}

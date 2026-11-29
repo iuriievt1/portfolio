@@ -1,0 +1,30 @@
+$ # incident data written by the pre-fix code, after migrating to the fix
+$ SELECT workspace_id, status, count(*) FROM media GROUP BY 1, 2 ORDER BY 1, 2
+ workspace_id  |  status   | count 
+---------------+-----------+-------
+ ws_unverified | published |   400
+ ws_verified   | published |   120
+(2 rows)
+
+$ python scripts/rescreen-unchecked.py --since 2026-11-28T00:00:00Z
+published without full screening: 520 {'ws_verified': 120, 'ws_unverified': 400}
+dry run, nothing changed
+$ python scripts/rescreen-unchecked.py --since 2026-11-28T00:00:00Z --apply
+published without full screening: 520 {'ws_verified': 120, 'ws_unverified': 400}
+held and queued 520 media items for screening
+
+$ # after the queue drained
+$ SELECT workspace_id, status, count(*) FROM media GROUP BY 1, 2 ORDER BY 1, 2
+ workspace_id  |  status   | count 
+---------------+-----------+-------
+ ws_unverified | blocked   |   100
+ ws_unverified | published |   300
+ ws_verified   | published |   120
+(3 rows)
+
+$ SELECT count(*) AS published_without_full_screening FROM media WHERE status = 'published' AND reviewed_at IS NULL AND (frames_total IS NULL OR frames_covered IS NULL OR frames_covered < frames_total)
+ published_without_full_screening 
+----------------------------------
+                                0
+(1 row)
+
