@@ -10,6 +10,16 @@ An app for hospital nurses. They photograph wounds and scan paper documents on a
 
 Mobile app in React Native and Expo, server in NestJS with a separate API and background worker, admin in React and Vite, PostgreSQL, FHIR through Medplum. Nx monorepo.
 
+## Stills
+
+A frontend project: a web app that turns a photo into a short video. You aim a camera directly on the photo, describe in one sentence what should move, and get a draft, variations or a final render. The project is about the interface, so the video generation behind it is simulated. The video file is real, though: the browser renders an MP4 from the photo along the camera path, frame by frame.
+
+What it shows on the frontend: drag and zoom gestures on the frame, a sentence editor linked to numbered pins on the photo, a render queue with credits and cancellation, photo upload by drag and drop or paste (HEIC too), keyboard shortcuts, a mobile layout, error states and accessible contrast.
+
+Live: https://getstills.vercel.app
+
+Next.js (App Router), React 19, TypeScript, Tailwind CSS, WebCodecs through mediabunny.
+
 ## Content Moderation
 
 A service that screens uploaded and generated images and videos before they are published. Every frame is scored by self-hosted models, anything uncertain goes to a human review queue, and when the moderation provider is down, media is held instead of published.
